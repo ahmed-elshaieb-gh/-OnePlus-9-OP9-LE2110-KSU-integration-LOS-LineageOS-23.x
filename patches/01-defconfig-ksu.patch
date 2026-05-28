@@ -1,0 +1,13 @@
+diff --git a/arch/arm64/configs/vendor/lahaina-qgki_defconfig b/arch/arm64/configs/vendor/lahaina-qgki_defconfig
+index 44b37a247f0a..57fabf9677de 100644
+--- a/arch/arm64/configs/vendor/lahaina-qgki_defconfig
++++ b/arch/arm64/configs/vendor/lahaina-qgki_defconfig
+@@ -862,6 +862,8 @@ CONFIG_QFMT_V2=y
+ CONFIG_FUSE_FS=y
+ CONFIG_FUSE_BPF=y
+ CONFIG_OVERLAY_FS=y
++CONFIG_KSU=y
++CONFIG_KSU_MANUAL_HOOK=y
+ CONFIG_INCREMENTAL_FS=y
+ CONFIG_MSDOS_FS=y
+ CONFIG_VFAT_FS=y
