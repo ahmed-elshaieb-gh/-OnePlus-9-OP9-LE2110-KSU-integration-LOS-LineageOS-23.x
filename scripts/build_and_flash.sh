@@ -1,9 +1,9 @@
 #!/bin/bash
 set -e
 
-KERNEL_DIR=/home/aelshaieb/kernel-build/src/kernel
+KERNEL_DIR=~/kernel-build/src/kernel
 OUT=$KERNEL_DIR/out
-BUILD_DIR=/home/aelshaieb/kernel-build
+BUILD_DIR=~/kernel-build
 # Use Clang 21 (r563880c) if available — required to match stock LOS 23.2 build
 if [ -x "$BUILD_DIR/toolchain-clang21-full/bin/clang" ]; then
     TOOLCHAIN=$BUILD_DIR/toolchain-clang21-full

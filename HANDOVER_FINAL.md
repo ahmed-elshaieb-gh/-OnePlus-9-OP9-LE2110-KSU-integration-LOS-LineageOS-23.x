@@ -28,17 +28,17 @@ Starting from stock LineageOS 23.2 with no root, across 39 builds over multiple 
 
 | Item | Value |
 |------|-------|
-| Kernel source path | `/home/aelshaieb/kernel-build/src/kernel` |
+| Kernel source path | `~/kernel-build/src/kernel` |
 | Branch | `lineage-23.2`, commit `21b3312486b8` |
-| KernelSU-Next path | `/home/aelshaieb/kernel-build/src/kernel/drivers/kernelsu/` |
+| KernelSU-Next path | `~/kernel-build/src/kernel/drivers/kernelsu/` |
 | KSU branch | `legacy` (for non-GKI 5.4 kernels) |
-| Toolchain | `/home/aelshaieb/kernel-build/toolchain-clang21-full/` (Clang 21.0.0 r563880c) |
-| Build script | `/home/aelshaieb/kernel-build/build_and_flash.sh` |
-| Output boot image | `/home/aelshaieb/kernel-build/new-boot.img` |
-| Stock LOS images | `/home/aelshaieb/kernel-build/los_latest/` (boot.img, vendor_boot.img, dtbo.img) |
-| fastboot binary | `/home/aelshaieb/kernel-build/tools/platform-tools/fastboot` |
-| magiskboot binary | `/home/aelshaieb/kernel-build/tools/magiskboot` |
-| Build log | `/home/aelshaieb/kernel-build/build.log` |
+| Toolchain | `~/kernel-build/toolchain-clang21-full/` (Clang 21.0.0 r563880c) |
+| Build script | `~/kernel-build/build_and_flash.sh` |
+| Output boot image | `~/kernel-build/new-boot.img` |
+| Stock LOS images | `~/kernel-build/los_latest/` (boot.img, vendor_boot.img, dtbo.img) |
+| fastboot binary | `~/kernel-build/tools/platform-tools/fastboot` |
+| magiskboot binary | `~/kernel-build/tools/magiskboot` |
+| Build log | `~/kernel-build/build.log` |
 
 ---
 
@@ -50,7 +50,7 @@ Starting from stock LineageOS 23.2 with no root, across 39 builds over multiple 
 Android (14054515) clang version 21.0.0 (r563880c)
 ```
 
-Location: `/home/aelshaieb/kernel-build/toolchain-clang21-full/`
+Location: `~/kernel-build/toolchain-clang21-full/`
 
 The build script auto-selects it:
 ```bash
@@ -174,10 +174,10 @@ All 7 hook files had local variable declarations after the `extern` / function c
 
 ```bash
 # Always clean before a major build
-rm -rf /home/aelshaieb/kernel-build/src/kernel/out/
+rm -rf ~/kernel-build/src/kernel/out/
 
 # Build (takes ~15-20 min on this VM)
-cd /home/aelshaieb/kernel-build
+cd ~/kernel-build
 bash build_and_flash.sh > build.log 2>&1
 
 # Verify success
@@ -197,20 +197,20 @@ grep "KernelSU-Next version" build.log
 **ALWAYS flash all three partitions — never just boot_a.**
 
 ```bash
-FASTBOOT=/home/aelshaieb/kernel-build/tools/platform-tools/fastboot
+FASTBOOT=~/kernel-build/tools/platform-tools/fastboot
 
-$FASTBOOT flash boot_a /home/aelshaieb/kernel-build/new-boot.img
-$FASTBOOT flash vendor_boot_a /home/aelshaieb/kernel-build/los_latest/vendor_boot.img
-$FASTBOOT flash dtbo_a /home/aelshaieb/kernel-build/los_latest/dtbo.img
+$FASTBOOT flash boot_a ~/kernel-build/new-boot.img
+$FASTBOOT flash vendor_boot_a ~/kernel-build/los_latest/vendor_boot.img
+$FASTBOOT flash dtbo_a ~/kernel-build/los_latest/dtbo.img
 
 # Then reboot manually
 ```
 
 Restore stock LOS kernel (no KSU) if needed:
 ```bash
-$FASTBOOT flash boot_a /home/aelshaieb/kernel-build/los_latest/boot.img
-$FASTBOOT flash vendor_boot_a /home/aelshaieb/kernel-build/los_latest/vendor_boot.img
-$FASTBOOT flash dtbo_a /home/aelshaieb/kernel-build/los_latest/dtbo.img
+$FASTBOOT flash boot_a ~/kernel-build/los_latest/boot.img
+$FASTBOOT flash vendor_boot_a ~/kernel-build/los_latest/vendor_boot.img
+$FASTBOOT flash dtbo_a ~/kernel-build/los_latest/dtbo.img
 ```
 
 ---
@@ -222,7 +222,7 @@ After flashing Build 39, the KSU manager shows "Working" but "Mount system: Meta
 The `ksud` binary is embedded inside the KernelSU-Next manager APK:
 
 ```bash
-ADB=/home/aelshaieb/kernel-build/tools/platform-tools/adb
+ADB=~/kernel-build/tools/platform-tools/adb
 
 # Pull APK from device
 APK=$($ADB shell "pm path com.rifsxd.ksunext" | cut -d: -f2 | tr -d '\r')
